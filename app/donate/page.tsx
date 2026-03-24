@@ -1,0 +1,293 @@
+import Image from "next/image"
+import { Button } from "@/components/ui/button"
+import { Shield, Heart, CreditCard, ArrowRight, CheckCircle2, Copy, Wallet, Smartphone } from "lucide-react"
+
+const tiers = [
+  {
+    amount: "$100",
+    title: "Supporter",
+    desc: "Fund community workshops and training materials for smallholder farmers.",
+    impact: "Supports 5 farmers with educational resources",
+    featured: false,
+  },
+  {
+    amount: "$350",
+    title: "Advocate",
+    desc: "Contribute to sustainable farming equipment, seeds, and field tools.",
+    impact: "Equips 20 farmers with essential tools",
+    featured: true,
+  },
+  {
+    amount: "$1000",
+    title: "Champion",
+    desc: "Enable large-scale community development and agroecology programs.",
+    impact: "Transforms an entire village farming system",
+    featured: false,
+  },
+]
+
+const trustBadges = [
+  { icon: Shield,     label: "SSL Encrypted",   sub: "Secure transactions" },
+  { icon: Heart,      label: "Tax Deductible",   sub: "Official nonprofit" },
+  { icon: CreditCard, label: "100% Transparent", sub: "Full fund reporting" },
+]
+
+export default function DonatePage() {
+  return (
+    <div className="bg-white text-[#191919]">
+
+      {/* ── PAGE HERO ── */}
+      <section className="relative pt-36 pb-24 px-6 md:px-12 overflow-hidden bg-[#0f1f10]">
+        <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col gap-6">
+            <span className="inline-flex items-center gap-2 text-[#6db96a] text-xs font-bold uppercase tracking-[0.15em]">
+              <span className="w-8 h-0.5 bg-[#6db96a]" /> Make a Difference
+            </span>
+            <h1 className="font-[family-name:var(--font-heading)] text-5xl md:text-6xl font-bold text-white leading-[1.08]">
+              Your Gift Feeds<br />
+              <span className="text-[#6db96a]">Real Change.</span>
+            </h1>
+            <p className="text-white/60 text-lg leading-relaxed max-w-md">
+              Every contribution — big or small — goes directly to farmers, communities, and the ecosystems that sustain us all.
+            </p>
+          </div>
+          <div className="relative rounded-3xl overflow-hidden h-72 md:h-96 shadow-xl">
+            <Image
+              src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=85"
+              alt="Farmers supported by donations"
+              fill className="object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur rounded-xl px-5 py-3">
+              <p className="text-[#4F8A4C] font-bold text-sm">500+ farmers reached</p>
+              <p className="text-[#696969] text-xs">through donor-funded programs</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── DONATION TIERS ── */}
+      <section className="py-24 px-6 md:px-12">
+        <div className="mx-auto max-w-5xl flex flex-col gap-12">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-2 text-[#4F8A4C] text-xs font-bold uppercase tracking-[0.15em] mb-4">
+              <span className="w-8 h-0.5 bg-[#4F8A4C]" /> Choose Your Impact
+            </span>
+            <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#191919]">
+              How Would You Like to Give?
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {tiers.map((tier) => (
+              <div
+                key={tier.title}
+                className={`relative flex flex-col gap-5 rounded-xl p-7 border transition-all duration-200 ${
+                  tier.featured
+                    ? "bg-[#4F8A4C] border-[#4F8A4C] text-white shadow-xl shadow-[#4F8A4C]/20 scale-[1.03]"
+                    : "bg-white border-gray-100 shadow-sm hover:shadow-md hover:border-[#4F8A4C]/30"
+                }`}
+              >
+                {tier.featured && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#4F8A4C] text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full whitespace-nowrap">
+                    Most Popular
+                  </span>
+                )}
+                <div>
+                  <p className={`text-xs font-bold uppercase tracking-widest mb-1 ${tier.featured ? "text-white/60" : "text-[#4F8A4C]"}`}>
+                    {tier.title}
+                  </p>
+                  <p className={`font-[family-name:var(--font-heading)] text-4xl font-bold ${tier.featured ? "text-white" : "text-[#191919]"}`}>
+                    {tier.amount}
+                  </p>
+                </div>
+                <p className={`text-sm leading-relaxed ${tier.featured ? "text-white/75" : "text-[#696969]"}`}>
+                  {tier.desc}
+                </p>
+                <div className={`flex items-start gap-2 text-sm ${tier.featured ? "text-white/80" : "text-[#4F8A4C]"}`}>
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{tier.impact}</span>
+                </div>
+                <Button
+                  className={`w-full rounded-full h-11 font-semibold mt-auto ${
+                    tier.featured
+                      ? "bg-white text-[#4F8A4C] hover:bg-white/90"
+                      : "bg-[#4F8A4C] text-white hover:bg-[#3a6b38]"
+                  }`}
+                  
+                >
+                  <a href="#donate">Donate {tier.amount}</a>
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CUSTOM AMOUNT ── */}
+      <section className="py-16 px-6 md:px-12 bg-[#f9f9f9] border-y border-gray-100">
+        <div className="mx-auto max-w-xl text-center flex flex-col gap-6">
+          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#191919]">
+            Give a Custom Amount.
+          </h2>
+          <p className="text-[#696969] text-sm">
+            Every Kenyan Shilling makes a difference. Enter any amount you&apos;re comfortable with.
+            **This option is coming soon**
+          </p>
+          <div className="flex rounded-full border border-gray-200 bg-white overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-[#4F8A4C]">
+            <span className="flex items-center pl-5 text-[#696969] text-sm font-medium shrink-0">KES</span>
+            <input
+              disabled
+              type="text"
+              placeholder="Enter amount"
+              className="flex-1 px-4 py-3.5 text-sm bg-transparent outline-none text-[#191919] placeholder:text-gray-300"
+            />
+            <Button className="rounded-full m-1 bg-[#4F8A4C] hover:bg-[#3a6b38] text-white px-6 font-semibold h-auto gap-1.5" disabled>
+              Donate <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PAYMENT METHODS ── */}
+      <section className="py-24 px-6 md:px-12 bg-white" id="donate">
+        <div className="mx-auto max-w-5xl flex flex-col gap-12">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-2 text-[#4F8A4C] text-xs font-bold uppercase tracking-[0.15em] mb-4">
+              <span className="w-8 h-0.5 bg-[#4F8A4C]" /> Other Ways to Give
+            </span>
+            <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#191919]">
+              Payment Methods
+            </h2>
+            <p className="text-[#696969] mt-3 text-base max-w-lg mx-auto">
+              Give via M-Pesa, bank transfer, or PayPal. All funds go 100% directly to our programs.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+
+            {/* ── MPESA ── */}
+            <div className="rounded-xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+              <div className="flex items-center gap-3 px-6 py-4 bg-[#f9f9f9] border-b border-gray-100">
+                <div className="w-9 h-9 rounded-lg bg-[#edf5ed] flex items-center justify-center">
+                  <Smartphone className="w-5 h-5 text-[#4F8A4C]" />
+                </div>
+                <div>
+                  <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-sm">Lipa na M-Pesa</p>
+                  <p className="text-[#696969] text-xs">Pay via M-Pesa Paybill</p>
+                </div>
+              </div>
+              <div className="px-6 py-5 flex flex-col gap-4 flex-1">
+                {/* Paybill + Account highlight */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-[#edf5ed] rounded-xl p-4 text-center">
+                    <p className="text-[#4F8A4C] text-xs font-bold uppercase tracking-wider mb-1">Paybill No.</p>
+                    <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-2xl tracking-wide">
+                    400200
+                    </p>
+                  </div>
+                  <div className="bg-[#edf5ed] rounded-xl p-4 text-center">
+                    <p className="text-[#4F8A4C] text-xs font-bold uppercase tracking-wider mb-1">Account No.</p>
+                    <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-2xl tracking-wide">
+                      01102478635001
+                    </p>
+                  </div>
+                </div>
+
+                {/* Step-by-step */}
+                <div className="flex flex-col gap-2 pt-1">
+                  <p className="text-[#696969] text-xs font-bold uppercase tracking-wider">How to pay</p>
+                  {[
+                    "Go to M-Pesa on your phone",
+                    "Select Lipa na M-Pesa",
+                    "Select Pay Bill",
+                    "Enter Paybill: 400200",
+                    "Enter Account: 01102478635001",
+                    "Enter amount & your PIN",
+                  ].map((step, i) => (
+                    <div key={step} className="flex items-start gap-2.5">
+                      <span className="w-5 h-5 rounded-full bg-[#4F8A4C] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {i + 1}
+                      </span>
+                      <span className="text-[#696969] text-xs leading-relaxed">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* ── PAYPAL ── */}
+            <div className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+              <div className="flex items-center gap-3 px-6 py-4 bg-[#f9f9f9] border-b border-gray-100">
+                <div className="w-9 h-9 rounded-lg bg-[#edf5ed] flex items-center justify-center">
+                  <Wallet className="w-5 h-5 text-[#4F8A4C]" />
+                </div>
+                <div>
+                  <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-sm">PayPal</p>
+                  <p className="text-[#696969] text-xs">Fast, secure international giving</p>
+                </div>
+              </div>
+              <div className="px-6 py-8 flex flex-col items-center gap-6 flex-1 justify-center">
+                {/* PayPal logo wordmark */}
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-[#003087] text-2xl">Pay</span>
+                  <span className="font-bold text-[#009cde] text-2xl">Pal</span>
+                </div>
+                <p className="text-[#696969] text-sm text-center leading-relaxed max-w-xs">
+                  Click below to donate securely via PayPal. You don&apos;t need a PayPal account — credit and debit cards are accepted.
+                </p>
+                <div className="flex flex-col items-center gap-3 w-full max-w-xs">
+                  <p className="text-[#696969] text-xs">PayPal email</p>
+                  <div className="flex items-center gap-2 bg-[#f9f9f9] border border-gray-100 rounded-xl px-4 py-2.5 w-full justify-between">
+                    <span className="text-[#191919] text-sm font-semibold">donate@ethicaltransformationsimpact.org</span>
+                    <Copy className="w-4 h-4 text-[#696969] cursor-pointer hover:text-[#4F8A4C] transition-colors" />
+                  </div>
+                  {/* Replace href with your actual PayPal.me link */}
+                  <a
+                    href="https://paypal.me/ETIDonate"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full"
+                  >
+                    <Button className="w-full rounded-full h-11 bg-[#009cde] hover:bg-[#007ab8] text-white font-bold gap-2">
+                      Donate via PayPal
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST BADGES ── */}
+      <section className="py-16 px-6 md:px-12 bg-[#f9f9f9] border-t border-gray-100">
+        <div className="mx-auto max-w-4xl grid sm:grid-cols-3 gap-6">
+          {trustBadges.map(({ icon: Icon, label, sub }) => (
+            <div key={label} className="flex items-center gap-4 p-5 rounded-2xl bg-white border border-gray-100 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#edf5ed] flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5 text-[#4F8A4C]" />
+              </div>
+              <div>
+                <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-sm">{label}</p>
+                <p className="text-[#696969] text-xs">{sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── IMPACT QUOTE ── */}
+      <section className="py-20 px-6 md:px-12 bg-[#4F8A4C]">
+        <div className="mx-auto max-w-3xl text-center text-white flex flex-col gap-5">
+          <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold leading-snug">
+            &ldquo;Every contribution, no matter the size, helps build a more sustainable and equitable world.&rdquo;
+          </p>
+          <p className="text-white/60 text-sm uppercase tracking-widest">— ETI Mission</p>
+        </div>
+      </section>
+
+    </div>
+  )
+}
