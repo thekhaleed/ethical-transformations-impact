@@ -289,11 +289,11 @@ export default function HomePage() {
 
           <div className="relative mt-12 h-[430px] overflow-hidden rounded-xl bg-[#edf5ed] sm:h-[460px] md:mt-16 md:h-[550px]">
             <Image
-              src="/images/eti-women-community.webp"
-              alt="ETI community members standing together outdoors in rural Kenya"
+              src="/images/about.jpg"
+              alt="Women farmers working together in a field"
               fill
               sizes="100vw"
-              className="object-cover object-top"
+              className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/20" />
             <div className="absolute inset-x-4 bottom-4 max-w-sm rounded-lg bg-white p-5 shadow-xl sm:inset-x-6 sm:bottom-6 sm:p-6 md:left-8 md:right-auto md:bottom-8">
