@@ -51,11 +51,14 @@ export default function DonatePage() {
               Every contribution — big or small — goes directly to farmers, communities, and the ecosystems that sustain us all.
             </p>
           </div>
-          <div className="relative rounded-3xl overflow-hidden h-72 md:h-96 shadow-xl">
+          <div className="relative h-72 overflow-hidden rounded-3xl bg-[#1e3d1c] shadow-xl md:h-96">
             <Image
               src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=85"
               alt="Farmers supported by donations"
-              fill className="object-cover object-top"
+              fill
+              priority
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur rounded-xl px-5 py-3">

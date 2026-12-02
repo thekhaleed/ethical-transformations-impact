@@ -53,12 +53,13 @@ export default function HomePage() {
     <div className="bg-white text-[#191919] overflow-x-hidden">
 
       {/* ══════════ HERO ══════════ */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden">
+      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#1e3d1c]">
         {/* BG image */}
         <Image
           src="/images/hero-women-smallholder-farmers.webp"
           alt="Women smallholder farmers tending crops together in Kenya"
           fill priority
+          sizes="100vw"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#10160d]/80 via-[#10160d]/35 to-[#10160d]/10" />
@@ -162,11 +163,12 @@ export default function HomePage() {
               </div>
             </article>
 
-            <article className="relative min-h-[300px] overflow-hidden rounded-lg md:min-h-[340px]">
+            <article className="relative min-h-[300px] overflow-hidden rounded-lg bg-[#edf5ed] md:min-h-[340px]">
               <Image
                 src="/images/fellowship-session.jpeg"
                 alt="Participants gathered around a conference table for a discussion"
                 fill
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#10160d]/90 via-[#10160d]/25 to-transparent" />
@@ -285,11 +287,12 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="relative mt-12 h-[430px] overflow-hidden rounded-xl sm:h-[460px] md:mt-16 md:h-[550px]">
+          <div className="relative mt-12 h-[430px] overflow-hidden rounded-xl bg-[#edf5ed] sm:h-[460px] md:mt-16 md:h-[550px]">
             <Image
               src="/images/eti-women-community.webp"
               alt="ETI community members standing together outdoors in rural Kenya"
               fill
+              sizes="100vw"
               className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/20" />
@@ -332,11 +335,12 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <figure className="relative min-h-[360px] overflow-hidden rounded-xl sm:min-h-[460px] lg:min-h-[640px]">
+            <figure className="relative min-h-[360px] overflow-hidden rounded-xl bg-[#edf5ed] sm:min-h-[460px] lg:min-h-[640px]">
               <Image
                 src="/images/ava-summit-ghana-2026.jpeg"
                 alt="ETI's founder and Executive Director speaking at the AVA Summit in Accra, Ghana, in 2026"
                 fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
@@ -387,11 +391,12 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="relative min-h-[360px] overflow-hidden rounded-xl sm:min-h-[480px] lg:min-h-[700px]">
+            <div className="relative min-h-[360px] overflow-hidden rounded-xl bg-[#edf5ed] sm:min-h-[480px] lg:min-h-[700px]">
               <Image
                 src="/images/eti-community-session.webp"
                 alt="An ETI participant writing notes beside the organization's banner during an outdoor session"
                 fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover object-center"
               />
             </div>
@@ -460,6 +465,7 @@ export default function HomePage() {
               src="/images/just-food-systems-fellowship-sita-lamartin.jpeg"
               alt="Just Food Systems Leadership Fellowship poster featuring mentor Sita Lamartin and its focus on research projects and mentorship"
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-contain"
             />
           </div>
@@ -576,6 +582,7 @@ export default function HomePage() {
                   src={`/images/team/${leader.image}`}
                   alt={leader.name}
                   fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#10160d]/90 via-[#10160d]/10 to-transparent" />
@@ -612,6 +619,7 @@ export default function HomePage() {
             src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?w=1800&q=85"
             alt="Farming community"
             fill
+            sizes="100vw"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0f1f10]/95 via-[#1e3d1c]/85 to-[#4F8A4C]/65" />

@@ -119,6 +119,7 @@ export default function TeamPage() {
                   src={`/images/team/${member.img}`}
                   alt={member.name}
                   fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
                 {/* LinkedIn overlay on hover */}
