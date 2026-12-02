@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
-import { Menu, X, Leaf } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
@@ -28,28 +28,35 @@ export default function Navbar() {
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      scrolled
-        ? "bg-white/95 backdrop-blur shadow-sm border-b border-gray-100"
-        : "bg-transparent"
+      "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+      scrolled ? "bg-white/95 shadow-sm backdrop-blur" : "bg-transparent"
     )}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 md:px-12 py-4">
+      <div className={cn(
+        "mx-auto mt-6 flex w-[calc(100%-2rem)] max-w-7xl items-center justify-between rounded-full border px-5 py-4 transition-all md:w-[86vw] md:max-w-none md:px-7",
+        scrolled
+          ? "border-transparent bg-transparent"
+          : "border-white/15 bg-[#11170f]/35 backdrop-blur-md"
+      )}>
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
-          <Image src="/ethical-logo.png" alt="Green Earth Logo" width={150} height={150} className="rounded-full" />
+          <Image src="/ethical-logo.png" alt="Green Earth Logo" width={150} height={62} className="h-12 w-auto object-contain" />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={cn(
-                "text-sm font-medium transition-colors",
+                "rounded-full px-5 py-2 text-base font-medium transition-colors",
                 pathname === l.href
-                  ? scrolled ? "text-[#4F8A4C] font-semibold" : "text-white font-semibold"
-                  : scrolled ? "text-[#696969] hover:text-[#191919]" : "text-white/70 hover:text-white"
+                  ? scrolled
+                    ? "font-semibold text-[#4F8A4C]"
+                    : "bg-white text-[#343817] font-semibold"
+                  : scrolled
+                    ? "text-[#696969] hover:text-[#191919]"
+                    : "text-white/75 hover:text-white"
               )}
             >
               {l.label}
@@ -60,10 +67,10 @@ export default function Navbar() {
         <div className="hidden md:block">
           <Button asChild
             className={cn(
-              "rounded-full px-6 h-10 text-sm font-semibold transition-all",
+              "h-11 rounded-full px-6 text-base font-semibold transition-all",
               scrolled
                 ? "bg-[#4F8A4C] hover:bg-[#3a6b38] text-white"
-                : "bg-white/20 hover:bg-white/30 text-white border border-white/30"
+                : "border border-white/40 bg-white text-[#343817] hover:bg-white/90"
             )}>
             <Link href="/donate">Donate Now</Link>
           </Button>
@@ -75,7 +82,7 @@ export default function Navbar() {
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
         </button>
       </div>
 

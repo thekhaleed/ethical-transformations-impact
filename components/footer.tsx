@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Mail, MapPin } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin } from "lucide-react"
 import Image from "next/image"
 
 const navLinks = [
@@ -11,11 +11,11 @@ const navLinks = [
 
 const programs = [
   "Alternative Proteins",
-  "Community Development",
-  "Policy Advocacy",
+  "Educational Initiatives",
   "Research",
+  "Policy Advocacy",
+  "Community Development",
   "Public Health",
-  "Animal Welfare Advocacy",
   "Environmental Sustainability",
 ]
 
@@ -28,85 +28,130 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0f1f10] text-white">
+    <footer className="relative overflow-hidden bg-[#0f1f10] text-white">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6db96a]/70 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full border border-white/[0.04]" />
 
-      {/* Main grid */}
-      <div className="mx-auto max-w-7xl px-6 md:px-12 py-20 grid grid-cols-1 md:grid-cols-4 gap-12">
-
-        {/* Brand — takes 2 cols on md */}
-        <div className="md:col-span-2 flex flex-col gap-5">
-          <Link href="/" className="flex items-center gap-2.5 w-fit">
-            <Image src="/ethical-logo.png" alt="Green Earth Logo" width={150} height={150} className="rounded-full" />
-          </Link>
-
-          <p className="text-white/50 text-sm leading-relaxed max-w-sm">
-            A just and sustainable change for people, animals, and planet — through ethical food systems, agroecology, and community empowerment.
-          </p>
-
-          {/* Contact info */}
-          <div className="flex flex-col gap-2 pt-2">
-            <div className="flex items-center gap-2 text-white/40 text-sm">
-              <Mail className="w-4 h-4 shrink-0" />
-              <span>info@ethicaltransformationsimpact.org</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/40 text-sm">
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span>Tharaka Nithi County, Kenya</span>
-            </div>
-          </div>
-
-          {/* Socials */}
-          <div className="flex items-center gap-3 pt-2">
-            {socials.map(({ d, href, label }) => (
+      <div className="relative mx-auto px-5 py-16 sm:px-6 md:px-[7vw] md:py-20">
+        <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+          <div className="flex flex-col gap-6 md:col-span-2 lg:col-span-1 lg:pr-8">
+            <div className="flex items-center gap-4">
               <Link
-                key={label}
-                href={href}
-                aria-label={label}
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#4F8A4C] flex items-center justify-center text-white/60 hover:text-white transition-colors duration-200"
+                href="/"
+                aria-label="Ethical Transformation Impact home"
+                className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6db96a]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                  <path d={d} />
-                </svg>
+                <Image
+                  src="/ethical-logo.png"
+                  alt="Green Earth Logo"
+                  width={80}
+                  height={80}
+                  className="rounded-full ring-1 ring-white/10"
+                />
               </Link>
-            ))}
+              <p className="font-[family-name:var(--font-heading)] text-lg font-semibold leading-snug text-white sm:text-xl">
+                Ethical Transformation<br />Impact
+              </p>
+            </div>
+
+            <p className="max-w-sm text-sm leading-relaxed text-white/55">
+              A just and sustainable change for people, animals, and planet — through ethical food systems, agroecology, and community empowerment.
+            </p>
+
+            <div className="flex flex-col gap-3">
+              <a
+                href="mailto:info@ethicaltransformationsimpact.org"
+                className="group flex w-fit max-w-full items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm text-white/60 transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4F8A4C]/20 text-[#8fc58c]">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <span className="min-w-0 break-words pt-1">info@ethicaltransformationsimpact.org</span>
+              </a>
+              <div className="flex w-fit max-w-full items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm text-white/60">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4F8A4C]/20 text-[#8fc58c]">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <span className="pt-1">Tharaka Nithi County, Kenya</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1">
+              {socials.map(({ d, href, label }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/65 transition-colors duration-200 hover:border-[#4F8A4C] hover:bg-[#4F8A4C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6db96a]"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d={d} />
+                  </svg>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-10 md:col-span-2 sm:grid-cols-[0.7fr_1.3fr] lg:col-span-1 lg:border-l lg:border-white/10 lg:pl-10">
+            <nav aria-labelledby="footer-pages-heading" className="flex flex-col gap-4">
+              <h2 id="footer-pages-heading" className="text-sm font-semibold uppercase tracking-[0.14em] text-white">
+                Pages
+              </h2>
+              <div className="h-px w-8 bg-[#4F8A4C]" />
+              <div className="flex flex-col gap-3">
+                {navLinks.map((link, index) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="group flex w-fit items-center gap-2 text-sm text-white/55 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6db96a]"
+                  >
+                    <span className="font-mono text-[10px] text-[#6db96a]/70">0{index + 1}</span>
+                    {link.label}
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </Link>
+                ))}
+              </div>
+            </nav>
+
+            <div className="flex flex-col gap-4">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-white">
+                Programs
+              </h2>
+              <div className="h-px w-8 bg-[#4F8A4C]" />
+              <div className="grid grid-cols-2 gap-x-5">
+                {programs.map((program, index) => (
+                  <span
+                    key={program}
+                    className="flex min-h-11 items-center justify-between gap-3 border-b border-white/10 py-2 text-xs leading-relaxed text-white/60 transition-colors hover:text-white sm:text-sm"
+                  >
+                    {program}
+                    <span aria-hidden="true" className="shrink-0 font-mono text-[10px] tracking-wide text-[#6db96a]/70">
+                      0{index + 1}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Quick links */}
-        <div className="flex flex-col gap-4">
-          <p className="text-white text-sm font-semibold uppercase tracking-[0.12em]">Pages</p>
-          <div className="w-8 h-px bg-[#4F8A4C] mb-1" />
-          {navLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="text-white/45 hover:text-white text-sm transition-colors duration-200"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Programs */}
-        <div className="flex flex-col gap-4">
-          <p className="text-white text-sm font-semibold uppercase tracking-[0.12em]">Programs</p>
-          <div className="w-8 h-px bg-[#4F8A4C] mb-1" />
-          {programs.map((p) => (
-            <span key={p} className="text-white/45 text-sm">{p}</span>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom bar */}
-      <div className="border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-6 md:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/25 text-xs">
+        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center sm:flex-row sm:text-left">
+          <p className="text-xs text-white/35">
             &copy; {new Date().getFullYear()} Ethical Transformation Impact. All rights reserved.
           </p>
-          <p className="text-white/20 text-xs">Built with purpose. Product of <a href="https://konnectstudio.co.ke"></a></p>
+          <p className="flex items-center gap-1.5 text-xs text-white/40">
+            Built with purpose. Product of
+            <a
+              href="https://konnectstudio.co.ke"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6db96a]"
+            >
+              Konnect Studio <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </p>
         </div>
       </div>
-
     </footer>
   )
 }

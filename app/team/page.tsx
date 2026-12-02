@@ -19,6 +19,13 @@ const team = [
     img: "Danah.jpeg",
   },
   {
+    name: "Sai Sreenidhi Mudigonda",
+    role: "Campaign Advisor & Mentor",
+    bio: "A New Roots Institute Leadership Academy Fellow and UCLA Public Affairs student, Sreenidhi brings experience in policy, public health and storytelling. She leads UCLA’s Young People’s Alliance chapter and has contributed to advocacy, health communications and values-based leadership education.",
+    linkedin: "https://www.linkedin.com/in/sreenidhimudigonda/",
+    img: "Sreenidhi.jpeg",
+  },
+  {
     name: "Prof. Germano Mwabu",
     role: "Director (Strategic Growth and Development)",
     bio: "Chartered accountant with a background in nonprofit finance. Ensures every shilling is tracked, reported, and directed where it matters most.",
@@ -88,15 +95,11 @@ export default function TeamPage() {
     <div className="bg-white text-[#191919]">
 
       {/* ── PAGE HERO ── */}
-      <section className="pt-36 pb-20 px-6 md:px-12 bg-[#0f1f10]">
+      <section className="pt-56 pb-20 px-6 md:px-12 bg-[#0f1f10]">
         <div className="mx-auto max-w-7xl">
-          <span className="inline-flex items-center gap-2 text-[#6db96a] text-xs font-bold uppercase tracking-[0.15em] mb-5">
-            <span className="w-8 h-0.5 bg-[#6db96a]" /> The People Behind ETI
-          </span>
           <div className="grid md:grid-cols-2 gap-8 items-end">
             <h1 className="font-[family-name:var(--font-heading)] text-5xl md:text-6xl font-bold text-white leading-[1.08]">
-              Meet Our<br />
-              <span className="text-[#6db96a]">Team.</span>
+              Meet Our Team.
             </h1>
             <p className="text-white/60 text-lg leading-relaxed max-w-lg">
               Passionate, experienced and rooted in community — our team brings together expertise in agriculture, research, policy and advocacy to drive lasting change.
