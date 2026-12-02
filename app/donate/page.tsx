@@ -1,4 +1,5 @@
 import Image from "next/image"
+import donateHeroImage from "../../public/images/eti-women-community.webp"
 import { Button } from "@/components/ui/button"
 import { Shield, Heart, CreditCard, ArrowRight, CheckCircle2, Copy, Wallet, Smartphone } from "lucide-react"
 
@@ -53,11 +54,12 @@ export default function DonatePage() {
           </div>
           <div className="relative h-72 overflow-hidden rounded-3xl bg-[#1e3d1c] shadow-xl md:h-96">
             <Image
-              src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=85"
-              alt="Farmers supported by donations"
+              src={donateHeroImage}
+              alt="ETI community members participating in a program"
               fill
               priority
               sizes="(min-width: 768px) 50vw, 100vw"
+              placeholder="blur"
               className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

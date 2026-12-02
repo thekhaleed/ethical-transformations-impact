@@ -1,5 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
+import heroImage from "../public/images/hero-women-smallholder-farmers.webp"
+import aboutImage from "../public/images/about.webp"
 import { Button } from "@/components/ui/button"
 import {
   ArrowRight, ArrowUpRight, ChevronDown, Goal, Leaf, PawPrint, Users, Globe, BookOpen,
@@ -40,10 +42,10 @@ const values = [
 ]
 
 const featuredLeaders = [
-  { name: "John Nyambane", role: "Executive Director", image: "John.jpeg" },
-  { name: "Danah Davis", role: "Global Strategic Advisor", image: "Danah.jpeg" },
-  { name: "Sai Sreenidhi Mudigonda", role: "Campaign Advisor & Mentor", image: "Sreenidhi.jpeg" },
-  { name: "Prof. Germano Mwabu", role: "Director (Strategic Growth and Development)", image: "Germano.jpeg" },
+  { name: "John Nyambane", role: "Executive Director", image: "John.webp" },
+  { name: "Danah Davis", role: "Global Strategic Advisor", image: "Danah.webp" },
+  { name: "Sai Sreenidhi Mudigonda", role: "Campaign Advisor & Mentor", image: "Sreenidhi.webp" },
+  { name: "Prof. Germano Mwabu", role: "Director (Strategic Growth and Development)", image: "Germano.webp" },
 ]
 
 /* ─────────────────── PAGE ─────────────────── */
@@ -56,10 +58,11 @@ export default function HomePage() {
       <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#1e3d1c]">
         {/* BG image */}
         <Image
-          src="/images/hero-women-smallholder-farmers.webp"
+          src={heroImage}
           alt="Women smallholder farmers tending crops together in Kenya"
           fill priority
           sizes="100vw"
+          placeholder="blur"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#10160d]/80 via-[#10160d]/35 to-[#10160d]/10" />
@@ -165,7 +168,7 @@ export default function HomePage() {
 
             <article className="relative min-h-[300px] overflow-hidden rounded-lg bg-[#edf5ed] md:min-h-[340px]">
               <Image
-                src="/images/fellowship-session.jpeg"
+                src="/images/fellowship-session.webp"
                 alt="Participants gathered around a conference table for a discussion"
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -289,10 +292,11 @@ export default function HomePage() {
 
           <div className="relative mt-12 h-[430px] overflow-hidden rounded-xl bg-[#edf5ed] sm:h-[460px] md:mt-16 md:h-[550px]">
             <Image
-              src="/images/about.jpg"
+              src={aboutImage}
               alt="Women farmers working together in a field"
               fill
               sizes="100vw"
+              placeholder="blur"
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/20" />
@@ -337,7 +341,7 @@ export default function HomePage() {
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
             <figure className="relative min-h-[360px] overflow-hidden rounded-xl bg-[#edf5ed] sm:min-h-[460px] lg:min-h-[640px]">
               <Image
-                src="/images/ava-summit-ghana-2026.jpeg"
+                src="/images/ava-summit-ghana-2026.webp"
                 alt="ETI's founder and Executive Director speaking at the AVA Summit in Accra, Ghana, in 2026"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
@@ -462,7 +466,7 @@ export default function HomePage() {
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="relative aspect-video overflow-hidden rounded-xl bg-white">
             <Image
-              src="/images/just-food-systems-fellowship-sita-lamartin.jpeg"
+              src="/images/just-food-systems-fellowship-sita-lamartin.webp"
               alt="Just Food Systems Leadership Fellowship poster featuring mentor Sita Lamartin and its focus on research projects and mentorship"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -488,7 +492,7 @@ export default function HomePage() {
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
                   <Image
-                    src="/images/eti-collaboration-logo.jpeg"
+                    src="/images/eti-collaboration-logo.webp"
                     alt="Ethical Transformation Impact"
                     width={96}
                     height={96}
@@ -497,7 +501,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex h-16 w-36 items-center justify-center rounded-md bg-white p-2">
                   <Image
-                    src="/images/new-roots-institute-logo.jpeg"
+                    src="/images/new-roots-institute-logo.webp"
                     alt="New Roots Institute"
                     width={160}
                     height={80}
@@ -506,7 +510,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
                   <Image
-                    src="/images/sand-logo.jpeg"
+                    src="/images/sand-logo.webp"
                     alt="SAND — Students Taking Action for Nature and Dignity"
                     width={80}
                     height={96}
@@ -544,7 +548,7 @@ export default function HomePage() {
               controls
               playsInline
               preload="metadata"
-              poster="/images/health-and-nutrition-session.jpeg"
+              poster="/images/health-and-nutrition-session.webp"
               aria-label="ETI community health and nutrition session"
               className="absolute inset-0 h-full w-full object-contain"
             >
@@ -615,13 +619,6 @@ export default function HomePage() {
       {/* ══════════ CTA ══════════ */}
       <section className="bg-white px-5 py-16 sm:px-6 sm:py-20 md:px-[7vw] md:py-24">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#1e3d1c] sm:rounded-[2rem]">
-          <Image
-            src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?w=1800&q=85"
-            alt="Farming community"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0f1f10]/95 via-[#1e3d1c]/85 to-[#4F8A4C]/65" />
 
           <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full border border-white/10" />

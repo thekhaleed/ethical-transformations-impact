@@ -39,7 +39,7 @@ export default function Navbar() {
       )}>
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
-          <Image src="/ethical-logo.png" alt="Green Earth Logo" width={150} height={62} className="h-12 w-auto object-contain" />
+          <Image src="/ethical-logo.webp" alt="Green Earth Logo" width={150} height={62} sizes="150px" className="h-12 w-auto object-contain" />
         </Link>
 
         {/* Desktop nav */}

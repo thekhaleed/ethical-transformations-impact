@@ -42,10 +42,11 @@ export default function Footer() {
                 className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6db96a]"
               >
                 <Image
-                  src="/ethical-logo.png"
+                  src="/ethical-logo.webp"
                   alt="Green Earth Logo"
                   width={80}
                   height={80}
+                  sizes="80px"
                   className="rounded-full ring-1 ring-white/10"
                 />
               </Link>
