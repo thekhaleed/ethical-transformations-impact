@@ -35,7 +35,7 @@ export default function Navbar() {
         "mx-auto mt-6 flex w-[calc(100%-2rem)] max-w-7xl items-center justify-between rounded-full border px-5 py-4 transition-all md:w-[86vw] md:max-w-none md:px-7",
         scrolled
           ? "border-transparent bg-transparent"
-          : "border-white/15 bg-[#11170f]/35 backdrop-blur-md"
+          : "border-white/20 bg-[#11170f]/75 backdrop-blur-md"
       )}>
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">

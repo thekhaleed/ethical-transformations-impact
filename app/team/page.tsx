@@ -3,11 +3,19 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-const team = [
+type TeamMember = {
+  name: string
+  role: string
+  bio: string
+  img: string
+  linkedin?: string
+}
+
+const team: TeamMember[] = [
   {
     name: "John Nyambane",
     role: "Executive Director",
-    bio: "John Nyambane is a sociologist and founder of Ethical Transformation Impact, working at the intersection of community development, sustainable agriculture, animal welfare and global health.",
+    bio: "John Nyambane is a sociologist and founder of Ethical Transformation Impact, working at the intersection of community development, sustainable agriculture and global health.",
     linkedin: "https://www.linkedin.com/in/ibane?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
     img: "John.webp",
   },
@@ -19,11 +27,11 @@ const team = [
     img: "Danah.webp",
   },
   {
-    name: "Sai Sreenidhi Mudigonda",
-    role: "Campaign Advisor & Mentor",
-    bio: "A New Roots Institute Leadership Academy Fellow and UCLA Public Affairs student, Sreenidhi brings experience in policy, public health and storytelling. She leads UCLA’s Young People’s Alliance chapter and has contributed to advocacy, health communications and values-based leadership education.",
-    linkedin: "https://www.linkedin.com/in/sreenidhimudigonda/",
-    img: "Sreenidhi.webp",
+    name: "Daniella Yamamoto",
+    role: "Advisory Board Member",
+    bio: "Daniella is a fundraising and development professional with over a decade of experience supporting international nonprofits focused on environmental conservation and climate action.",
+    linkedin: "https://www.linkedin.com/in/daniela-yamamoto-7b953575/",
+    img: "Daniela.webp"
   },
   {
     name: "Prof. Germano Mwabu",
@@ -40,9 +48,23 @@ const team = [
     img: "Celina.webp",
   },
   {
+    name: "Sai Sreenidhi Mudigonda",
+    role: "Campaign Advisor & Mentor",
+    bio: "A New Roots Institute Leadership Academy Fellow and UCLA Public Affairs student, Sreenidhi brings experience in policy, public health and storytelling. She leads UCLA’s Young People’s Alliance chapter and has contributed to advocacy, health communications and values-based leadership education.",
+    linkedin: "https://www.linkedin.com/in/sreenidhimudigonda/",
+    img: "Sreenidhi.webp",
+  },
+  {
+    name: "Aipa Grace",
+    role: "Lead Agronomist",
+    bio: "An Agriculture Extension Specialist, Aipa brings experience in climate-smart agriculture, rangeland restoration and community livelihoods. As ETI's Lead Agronomist, she supports resilient food systems through locally grounded agricultural practices.",
+    linkedin: "https://www.linkedin.com/in/aipa-grace-792661154?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+    img: "AipaGrace.jpeg",
+  },
+  {
     name: "Josphat Ekuam",
-    role: "Director of Animal Welfare & Strategic Impact",
-    bio: "As Director of Animal Welfare and Strategic Impact, he leads the development and implementation of programs that drive ethical food systems transformation, with a focus on animal welfare, agroecology and community empowerment.",
+    role: "Director of Strategic Impact",
+    bio: "As Director of Strategic Impact, he leads the development and implementation of programs focused on agroecology and community empowerment.",
     linkedin: "https://www.linkedin.com/in/josphat-ekuam-9137bb215?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     img: "Josphat.webp",
   },
@@ -102,7 +124,7 @@ export default function TeamPage() {
               Meet Our Team.
             </h1>
             <p className="text-white/60 text-lg leading-relaxed max-w-lg">
-              Passionate, experienced and rooted in community — our team brings together expertise in agriculture, research, policy and advocacy to drive lasting change.
+              Passionate, experienced and rooted in community. Our team brings together expertise in agriculture, research, policy and advocacy to drive lasting change.
             </p>
           </div>
         </div>
@@ -122,17 +144,18 @@ export default function TeamPage() {
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
-                {/* LinkedIn overlay on hover */}
-                <div className="absolute inset-0 bg-[#4F8A4C]/0 group-hover:bg-[#4F8A4C]/75 transition-all duration-300 flex items-center justify-center">
-                  <Link
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 bg-white text-[#4F8A4C] font-semibold text-sm px-5 py-2.5 rounded-full shadow"
-                  >
-                    <LinkedInIcon /> View Profile
-                  </Link>
-                </div>
+                {member.linkedin && (
+                  <div className="absolute inset-0 bg-[#4F8A4C]/0 group-hover:bg-[#4F8A4C]/75 transition-all duration-300 flex items-center justify-center">
+                    <Link
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 bg-white text-[#4F8A4C] font-semibold text-sm px-5 py-2.5 rounded-full shadow"
+                    >
+                      <LinkedInIcon /> View Profile
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Info */}
@@ -140,16 +163,18 @@ export default function TeamPage() {
               <h3 className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-lg leading-snug mb-2">
                 {member.name}
               </h3>
-              <p className="text-[#696969] text-sm leading-relaxed flex-1">{member.bio}</p>
+              {member.bio && <p className="text-[#696969] text-sm leading-relaxed flex-1">{member.bio}</p>}
 
-              <Link
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-[#4F8A4C] hover:text-[#3a6b38] text-sm font-semibold transition-colors w-fit"
-              >
-                <LinkedInIcon /> LinkedIn
-              </Link>
+              {member.linkedin && (
+                <Link
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 text-[#4F8A4C] hover:text-[#3a6b38] text-sm font-semibold transition-colors w-fit"
+                >
+                  <LinkedInIcon /> LinkedIn
+                </Link>
+              )}
             </div>
           ))}
         </div>

@@ -56,7 +56,7 @@ export default function Footer() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              A just and sustainable change for people, animals, and planet — through ethical food systems, agroecology, and community empowerment.
+              A just and sustainable change for people and the planet — through ethical food systems, agroecology, and community empowerment.
             </p>
 
             <div className="flex flex-col gap-3">

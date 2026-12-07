@@ -75,7 +75,7 @@ export default function ContactPage() {
       <section className="pt-36 pb-20 px-6 md:px-12 bg-[#0f1f10]">
         <div className="mx-auto max-w-7xl">
           <span className="inline-flex items-center gap-2 text-[#6db96a] text-xs font-bold uppercase tracking-[0.15em] mb-5">
-            <span className="w-8 h-0.5 bg-[#6db96a]" /> Reach Out
+            Reach Out
           </span>
           <div className="grid md:grid-cols-2 gap-8 items-end">
             <h1 className="font-[family-name:var(--font-heading)] text-5xl md:text-6xl font-bold text-white leading-[1.08]">
@@ -83,7 +83,7 @@ export default function ContactPage() {
               <span className="text-[#6db96a]">Conversation.</span>
             </h1>
             <p className="text-white/60 text-lg leading-relaxed max-w-lg">
-              Whether you want to partner, volunteer, donate, or simply learn more — we&apos;d love to hear from you.
+              Whether you want to partner, volunteer, donate, or simply learn more. We&apos;d love to hear from you.
             </p>
           </div>
         </div>

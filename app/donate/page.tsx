@@ -1,7 +1,8 @@
 import Image from "next/image"
 import donateHeroImage from "../../public/images/eti-women-community.webp"
+import { CopyTextButton } from "@/components/copy-text-button"
 import { Button } from "@/components/ui/button"
-import { Shield, Heart, CreditCard, ArrowRight, CheckCircle2, Copy, Wallet, Smartphone } from "lucide-react"
+import { Shield, Heart, CreditCard, ArrowRight, CheckCircle2, Wallet, Smartphone } from "lucide-react"
 
 const tiers = [
   {
@@ -165,7 +166,7 @@ export default function DonatePage() {
               Payment Methods
             </h2>
             <p className="text-[#696969] mt-3 text-base max-w-lg mx-auto">
-              Give via M-Pesa, bank transfer, or PayPal. All funds go 100% directly to our programs.
+              Give via KCB Paybill or PayPal. All funds go 100% directly to our programs.
             </p>
           </div>
 
@@ -178,7 +179,7 @@ export default function DonatePage() {
                   <Smartphone className="w-5 h-5 text-[#4F8A4C]" />
                 </div>
                 <div>
-                  <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-sm">Lipa na M-Pesa</p>
+                  <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-sm">KCB Paybill</p>
                   <p className="text-[#696969] text-xs">Pay via M-Pesa Paybill</p>
                 </div>
               </div>
@@ -188,16 +189,19 @@ export default function DonatePage() {
                   <div className="bg-[#edf5ed] rounded-xl p-4 text-center">
                     <p className="text-[#4F8A4C] text-xs font-bold uppercase tracking-wider mb-1">Paybill No.</p>
                     <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-2xl tracking-wide">
-                    400200
+                    522522
                     </p>
                   </div>
                   <div className="bg-[#edf5ed] rounded-xl p-4 text-center">
                     <p className="text-[#4F8A4C] text-xs font-bold uppercase tracking-wider mb-1">Account No.</p>
                     <p className="font-[family-name:var(--font-heading)] font-bold text-[#191919] text-2xl tracking-wide">
-                      01102478635001
+                      1357548737
                     </p>
                   </div>
                 </div>
+                <p className="text-center text-sm text-[#696969]">
+                  Account name: <span className="font-semibold text-[#191919]">Ethical Transformation</span>
+                </p>
 
                 {/* Step-by-step */}
                 <div className="flex flex-col gap-2 pt-1">
@@ -206,8 +210,8 @@ export default function DonatePage() {
                     "Go to M-Pesa on your phone",
                     "Select Lipa na M-Pesa",
                     "Select Pay Bill",
-                    "Enter Paybill: 400200",
-                    "Enter Account: 01102478635001",
+                    "Enter Paybill: 522522",
+                    "Enter Account: 1357548737",
                     "Enter amount & your PIN",
                   ].map((step, i) => (
                     <div key={step} className="flex items-start gap-2.5">
@@ -239,23 +243,22 @@ export default function DonatePage() {
                   <span className="font-bold text-[#009cde] text-2xl">Pal</span>
                 </div>
                 <p className="text-[#696969] text-sm text-center leading-relaxed max-w-xs">
-                  Click below to donate securely via PayPal. You don&apos;t need a PayPal account — credit and debit cards are accepted.
+                  Copy the recipient email, then open PayPal to send your donation. PayPal may ask you to sign in or choose a payment method.
                 </p>
                 <div className="flex flex-col items-center gap-3 w-full max-w-xs">
                   <p className="text-[#696969] text-xs">PayPal email</p>
                   <div className="flex items-center gap-2 bg-[#f9f9f9] border border-gray-100 rounded-xl px-4 py-2.5 w-full justify-between">
-                    <span className="text-[#191919] text-sm font-semibold">donate@ethicaltransformationsimpact.org</span>
-                    <Copy className="w-4 h-4 text-[#696969] cursor-pointer hover:text-[#4F8A4C] transition-colors" />
+                    <span className="text-[#191919] text-sm font-semibold">ethicaltransformationi@gmail.com</span>
+                    <CopyTextButton text="ethicaltransformationi@gmail.com" />
                   </div>
-                  {/* Replace href with your actual PayPal.me link */}
                   <a
-                    href="https://paypal.me/ETIDonate"
+                    href="https://www.paypal.com/send"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full"
                   >
                     <Button className="w-full rounded-full h-11 bg-[#009cde] hover:bg-[#007ab8] text-white font-bold gap-2">
-                      Donate via PayPal
+                      Continue to PayPal
                     </Button>
                   </a>
                 </div>
