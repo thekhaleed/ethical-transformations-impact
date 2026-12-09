@@ -3,10 +3,11 @@ import Image from "next/image"
 import heroImage from "../public/images/hero-women-smallholder-farmers.webp"
 import aboutImage from "../public/images/about.webp"
 import { ProgramPills } from "@/components/program-pills"
+import { ImpactVideo } from "@/components/impact-video"
 import { Button } from "@/components/ui/button"
 import {
   ArrowRight, ArrowUpRight, ChevronDown, Goal, Leaf, Users, Globe, BookOpen,
-  FlaskConical, Megaphone, Heart, Sprout, Shield
+  FlaskConical, Megaphone, Heart, Sprout, Shield, Play
 } from "lucide-react"
 
 /* ─────────────────── DATA ─────────────────── */
@@ -19,7 +20,7 @@ const stats = [
 ]
 
 const programs = [
-  { id: "program-alternative-proteins", icon: Leaf, title: "Alternative Proteins", summary: "Plant-based, drought-tolerant crops improve nutrition and reduce reliance on meat and dairy.", desc: "We champion plant-based protein sources, drought-tolerant, nutrient-rich crops that offers sustainable alternatives to meat and dairy. By shifting diets and production systems, we reduce greenhouse gas emissions, conserve water, and improve nutrition." },
+  { id: "program-alternative-proteins", icon: Leaf, title: "Alternative Proteins", summary: "Plant-based, drought-tolerant crops improve nutrition, reduce reliance on animal products, and support animal welfare.", desc: "We champion plant-based protein sources and drought-tolerant, nutrient-rich crops as sustainable alternatives to meat and dairy. These choices can reduce environmental pressure while advancing more compassionate food systems and improving nutrition." },
   { id: "program-educational-initiatives", icon: BookOpen, title: "Educational Initiatives", summary: "Workshops and training build skills in agroecology, nutrition, entrepreneurship, and ethical food systems.", desc: "Knowledge is the foundation of change. We run community workshops, school programs, and institutional trainings to build skills in agroecology, nutrition, entrepreneurship, and ethical food systems. Empowering people to grow, process, and market sustainable foods." },
   { id: "program-research", icon: FlaskConical, title: "Research", summary: "Participatory research develops evidence on agroecology, plant-based food, and climate adaptation.", desc: "Our participatory research explores innovative solutions in agroecology, plant-based food systems, and climate adaptation. We generate data to inform local strategies, shape national policies, and promote evidence-based approaches to ethical transformation." },
   { id: "program-policy-advocacy", icon: Megaphone, title: "Policy Advocacy", summary: "We advance plant-based strategies and food justice in public policy.", desc: "We work with local governments, civil society, and policy institutions to mainstream plant-based strategies and food justice into development plans, ensuring that sustainable solutions influence decisions from the ground up." },
@@ -112,12 +113,12 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col items-start gap-4 pt-1 md:flex-row md:items-center md:gap-4">
               <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
-                We build just, sustainable food systems through agroecology, community empowerment and ethical advocacy for people and the planet.
+                We build just, sustainable food systems through agroecology, community empowerment and ethical advocacy for people, animals and the planet.
               </p>
               <Button asChild size="lg"
                 className="h-11 shrink-0 gap-3 rounded-full bg-white px-5 text-xs font-semibold uppercase tracking-wide text-[#333817] shadow-lg shadow-black/20 hover:bg-white/90 sm:h-12 sm:px-6 sm:text-sm">
-                <Link href="/donate">
-                  Get Involved
+                <Link href="#fellowship">
+                  Explore the Fellowship
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#4F8A4C]">
                     <ArrowUpRight className="h-3.5 w-3.5 text-white" />
                   </span>
@@ -139,6 +140,105 @@ export default function HomePage() {
             ))}
           </div>
         </div> */}
+
+      {/* ══════════ FELLOWSHIP & PARTNERS ══════════ */}
+      <section id="fellowship" className="bg-[#fafaf8] px-5 py-20 sm:px-6 sm:py-24 md:px-[7vw] md:py-28">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <figure className="mx-auto w-full max-w-xl">
+            <div className="relative aspect-video overflow-hidden rounded-[1.25rem] bg-white shadow-[0_24px_60px_-24px_rgba(25,25,25,0.3)] ring-1 ring-black/5">
+              <Image
+                src="/images/just-food-systems-fellowship-sita-lamartin.webp"
+                alt="Just Food Systems Leadership Fellowship mentor Sita Lamartin and program focus"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-4 flex items-center gap-3">
+              <span className="h-8 w-1 rounded-full bg-[#4F8A4C]" aria-hidden="true" />
+              <span>
+                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#4F8A4C]">
+                  Mentor spotlight
+                </span>
+                <span className="block text-sm font-semibold text-[#191919]">
+                  Meet Sita Lamartin
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#4F8A4C]">
+              Our Flagship Fellowship
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-semibold leading-tight text-[#191919] sm:text-4xl">
+              Just Food Systems Leadership Fellowship
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#696969] md:text-lg">
+              Through mentorship and research projects, students build the skills to advocate for just food systems on their campuses and in their communities. Meet our mentor, Sita Lamartin.
+            </p>
+
+            <div className="mt-7">
+              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#4F8A4C]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4F8A4C]/10">
+                  <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                </span>
+                A glimpse of the fellowship
+              </p>
+              <div className="aspect-video overflow-hidden rounded-xl bg-[#191919] shadow-lg">
+                <video
+                  aria-label="Fellowship in action"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full"
+                >
+                  <source
+                    src="https://fw56lx26ee.ufs.sh/f/FgUaCLdO2IEYVHbB9pyeT73qSdJWru2U4AlmFBHRZj1pLDcx"
+                    type="video/mp4"
+                  />
+                  Your browser does not support embedded video.
+                </video>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#696969]">
+                In collaboration with
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
+                  <Image
+                    src="/images/eti-collaboration-logo.webp"
+                    alt="Ethical Transformation Impact"
+                    width={96}
+                    height={96}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="flex h-16 w-36 items-center justify-center rounded-md bg-white p-2">
+                  <Image
+                    src="/images/new-roots-institute-logo.webp"
+                    alt="New Roots Institute"
+                    width={160}
+                    height={80}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
+                  <Image
+                    src="/images/sand-logo.webp"
+                    alt="SAND — Students Taking Action for Nature and Dignity"
+                    width={80}
+                    height={96}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ══════════ ABOUT US ══════════ */}
       <section className="bg-white px-5 py-24 sm:px-6 sm:py-28 md:px-[7vw] md:py-32 xl:flex xl:min-h-[100svh] xl:items-center">
@@ -203,7 +303,7 @@ export default function HomePage() {
                 </span>
               </div>
               <h3 className="mt-8 font-[family-name:var(--font-heading)] text-2xl font-semibold uppercase leading-tight tracking-wide sm:text-3xl">
-                A just and sustainable change
+                People, animals, and planet
               </h3>
               <div className="mt-8 flex items-center gap-3 pt-4">
                 <div aria-hidden="true" className="flex shrink-0 flex-row -space-x-3">
@@ -218,7 +318,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-white/85 sm:text-base">
-                  For people and the planet
+                  A just and sustainable change
                 </p>
               </div>
             </article>
@@ -243,10 +343,10 @@ export default function HomePage() {
             <ProgramPills programs={programs.map(({ id, title }) => ({ id, title }))} />
             <div className="space-y-4 text-lg leading-relaxed text-[#696969] md:text-xl">
               <p>
-                ETI is a pioneering nonprofit transforming food systems at the intersection of poverty, climate change, and social justice. We champion plant-based, climate-smart solutions that uplift vulnerable communities and protect our environment.
+                ETI is a pioneering nonprofit transforming food systems at the intersection of poverty, climate change, and social justice. We champion plant-based, climate-smart solutions that uplift vulnerable communities, advance animal welfare, and protect the ecosystems we share.
               </p>
               <p>
-                Through our flagship Just Food Systems Leadership Fellowship, students become advocates who change what their campuses and communities eat. Through our plant-based livelihoods work, women farmers demonstrate how these livelihoods can support thriving rural communities.
+                Our flagship Just Food Systems Leadership Fellowship equips students to become advocates for change on their campuses and in their communities. We are also developing plant-based livelihood opportunities with women farmers.
               </p>
               <Button asChild className="mt-2 h-11 w-fit gap-3 rounded-full bg-[#4F8A4C] px-5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#3a6b38]">
                 <Link href="/team">
@@ -271,7 +371,7 @@ export default function HomePage() {
               Our Vision
             </h3>
             <p className="mt-3 font-[family-name:var(--font-heading)] text-xl font-medium leading-relaxed text-[#191919] sm:text-2xl">
-              A world where food systems are just for people and the planet.
+              A world where food systems are just for people, animals and the planet.
             </p>
             </article>
           </div>
@@ -447,7 +547,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-y-8 rounded-lg bg-[#4F8A4C] px-6 py-8 text-white sm:px-10 sm:py-10 md:grid-cols-4 md:gap-y-0 md:px-12">
             <p className="col-span-2 mb-2 text-center text-xs font-medium text-white/75 md:col-span-4 md:mb-6">
-              A just and sustainable change for people and the planet.
+              People, animals and planet
             </p>
             {stats.map(({ value, label }, index) => (
               <div
@@ -465,16 +565,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
-            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#191919] shadow-lg">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/XIGoDdSQ2DY"
-                title="Ethical Transformation Impact community video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
+            <ImpactVideo />
             <figure className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#edf5ed] shadow-lg">
               <Image
                 src="/images/impact-community-gathering.jpeg"
@@ -491,97 +582,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══════════ FELLOWSHIP & PARTNERS ══════════ */}
-      <section id="fellowship" className="bg-[#fafaf8] px-5 py-20 sm:px-6 sm:py-24 md:px-[7vw] md:py-28">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="relative aspect-video overflow-hidden rounded-xl bg-white">
-            <Image
-              src="/images/just-food-systems-fellowship-sita-lamartin.webp"
-              alt="Just Food Systems Leadership Fellowship poster featuring mentor Sita Lamartin and its focus on research projects and mentorship"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain"
-            />
-          </div>
-
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#4F8A4C]">
-              Our Fellowship
-            </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-semibold leading-tight text-[#191919] sm:text-4xl">
-              Just Food Systems Leadership Fellowship
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#696969] md:text-lg">
-              Meet our mentor, Sita Lamartin. Focus: research projects and mentorship.
-            </p>
-
-            <div className="mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#696969]">
-                In collaboration with
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
-                  <Image
-                    src="/images/eti-collaboration-logo.webp"
-                    alt="Ethical Transformation Impact"
-                    width={96}
-                    height={96}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex h-16 w-36 items-center justify-center rounded-md bg-white p-2">
-                  <Image
-                    src="/images/new-roots-institute-logo.webp"
-                    alt="New Roots Institute"
-                    width={160}
-                    height={80}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex h-16 w-20 items-center justify-center rounded-md bg-white p-2">
-                  <Image
-                    src="/images/sand-logo.webp"
-                    alt="SAND — Students Taking Action for Nature and Dignity"
-                    width={80}
-                    height={96}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ══════════ VIDEO ══════════ */}
-      <section className="py-28 px-6 md:px-12 bg-white relative overflow-hidden">
-        <div className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#4F8A4C]/5 blur-3xl -translate-y-1/2" />
+      <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-6 sm:py-24 md:px-[7vw] md:py-28">
+        <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-[#4F8A4C]/5 blur-3xl" />
 
-        <div className="mx-auto max-w-5xl flex flex-col gap-12">
-          {/* Heading */}
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[#4F8A4C] text-xs font-bold uppercase tracking-[0.15em] mb-4">
+        <div className="relative mx-auto flex max-w-5xl flex-col gap-10 sm:gap-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#4F8A4C]">
               Our Story
             </span>
-            <h2 className="font-[family-name:var(--font-heading)] text-5xl font-bold text-[#191919] leading-[1.1]">
+            <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold leading-[1.1] text-[#191919] sm:text-5xl">
               See the Change<br />
               <span className="text-[#191919]">We&apos;re Creating</span>
             </h2>
-            <p className="text-[#696969] mt-4 text-base leading-relaxed">
+            <p className="mt-4 text-base leading-relaxed text-[#696969]">
               Watch how ETI is transforming communities, restoring ecosystems, and building a more just food system.
             </p>
           </div>
 
-          {/* Video embed */}
-          <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-[#191919] aspect-video">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/XIGoDdSQ2DY"
-              title="Ethical Transformation Impact video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
+          <div className="aspect-video overflow-hidden rounded-3xl bg-[#191919] shadow-2xl">
+            <video
+              aria-label="Ethical Transformation Impact story video"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/images/impact-community-gathering.jpeg"
+              className="h-full w-full object-contain"
+            >
+              <source
+                src="https://fw56lx26ee.ufs.sh/f/FgUaCLdO2IEYLt6tDm8Rbd91AvhCpMxZeJ0qOnzsmtaW25uU"
+                type="video/mp4"
+              />
+              Your browser does not support embedded video.
+            </video>
           </div>
         </div>
       </section>

@@ -17,20 +17,20 @@ const fontSans = Open_Sans({
 })
 
 export const metadata = {
-  title: "Ethical Transformation Impact - Sustainable Change for People and Planet",
-  description: "A just and sustainable change for people and the planet through ethical food systems, agroecology, and community empowerment.",
-  keywords: "sustainability, agroecology, ethical food, community empowerment, nonprofit",
+  title: "Ethical Transformation Impact - Sustainable Food Systems for People, Animals and the Planet",
+  description: "Advancing food systems that are just for people, animals and the planet through plant-based solutions, agroecology, and community empowerment.",
+  keywords: "sustainability, agroecology, ethical food, animal welfare, community empowerment, nonprofit",
   authors: [{ name: "Ethical Transformation Impact" }],
   openGraph: {
     title: "Ethical Transformation Impact",
-    description: "Transforming lives through sustainable agriculture and community development.",
+    description: "Advancing just food systems for people, animals and the planet through sustainable agriculture and community development.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ethical Transformation Impact",
-    description: "A just and sustainable change for people and the planet.",
+    description: "Advancing just food systems for people, animals and the planet.",
   },
 }
 
