@@ -16,7 +16,14 @@ const fontSans = Open_Sans({
   variable: "--font-sans",
 })
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Ethical Transformation Impact - Sustainable Food Systems for People, Animals and the Planet",
   description: "Advancing food systems that are just for people, animals and the planet through plant-based solutions, agroecology, and community empowerment.",
   keywords: "sustainability, agroecology, ethical food, animal welfare, community empowerment, nonprofit",
@@ -25,6 +32,7 @@ export const metadata = {
     title: "Ethical Transformation Impact",
     description: "Advancing just food systems for people, animals and the planet through sustainable agriculture and community development.",
     type: "website",
+    siteName: "Ethical Transformation Impact",
     locale: "en_US",
   },
   twitter: {
