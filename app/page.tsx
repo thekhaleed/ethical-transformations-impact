@@ -4,10 +4,12 @@ import heroImage from "../public/images/hero-women-smallholder-farmers.webp"
 import aboutImage from "../public/images/about.webp"
 import { ProgramPills } from "@/components/program-pills"
 import { ImpactVideo } from "@/components/impact-video"
+import { type ProgramMedia } from "@/components/program-gallery"
+import { ProgramExplorer, type Program } from "@/components/program-explorer"
 import { Button } from "@/components/ui/button"
 import {
-  ArrowRight, ArrowUpRight, ChevronDown, Goal, Leaf, Users, Globe, BookOpen,
-  FlaskConical, Megaphone, Heart, Sprout, Shield, Play
+  ArrowRight, ArrowUpRight, Goal, Leaf, Users, Globe,
+  Heart, Sprout, Shield, Play
 } from "lucide-react"
 
 /* ─────────────────── DATA ─────────────────── */
@@ -19,14 +21,26 @@ const stats = [
   { value: "60%", label: "Youth-Led" },
 ]
 
-const programs = [
-  { id: "program-alternative-proteins", icon: Leaf, title: "Alternative Proteins", summary: "Plant-based, drought-tolerant crops improve nutrition, reduce reliance on animal products, and support animal welfare.", desc: "We champion plant-based protein sources and drought-tolerant, nutrient-rich crops as sustainable alternatives to meat and dairy. These choices can reduce environmental pressure while advancing more compassionate food systems and improving nutrition." },
-  { id: "program-educational-initiatives", icon: BookOpen, title: "Educational Initiatives", summary: "Workshops and training build skills in agroecology, nutrition, entrepreneurship, and ethical food systems.", desc: "Knowledge is the foundation of change. We run community workshops, school programs, and institutional trainings to build skills in agroecology, nutrition, entrepreneurship, and ethical food systems. Empowering people to grow, process, and market sustainable foods." },
-  { id: "program-research", icon: FlaskConical, title: "Research", summary: "Participatory research develops evidence on agroecology, plant-based food, and climate adaptation.", desc: "Our participatory research explores innovative solutions in agroecology, plant-based food systems, and climate adaptation. We generate data to inform local strategies, shape national policies, and promote evidence-based approaches to ethical transformation." },
-  { id: "program-policy-advocacy", icon: Megaphone, title: "Policy Advocacy", summary: "We advance plant-based strategies and food justice in public policy.", desc: "We work with local governments, civil society, and policy institutions to mainstream plant-based strategies and food justice into development plans, ensuring that sustainable solutions influence decisions from the ground up." },
-  { id: "program-community-development", icon: Users, title: "Community Development", summary: "Women- and youth-led cooperatives strengthen livelihoods, resilience, and shared ownership.", desc: "ETI fosters women and youth-led cooperatives and social enterprises, enabling collective ownership of food systems. These community networks drive economic empowerment, strengthen resilience, and create sustainable income streams." },
-  { id: "program-public-health", icon: Heart, title: "Public Health", summary: "Plant-based nutrition and dietary awareness support healthier, more accessible food for all.", desc: "We promote plant-based nutrition and dietary awareness campaigns to improve community health, prevent non-communicable diseases, and make nutritious food accessible and affordable for all." },
-  { id: "program-environmental-sustainability", icon: Globe, title: "Environmental Sustainability", summary: "Agroecology, reforestation, and soil restoration help people and ecosystems flourish.", desc: "Through agroecological farming, reforestation, and soil restoration, we work to reverse land degradation, restore biodiversity, and enhance climate resilience. Creating a future where people and planet flourish together." },
+const photos = {
+  hero: { type: "image", src: "/images/hero-women-smallholder-farmers.webp", alt: "Two women smallholder farmers tending maize, papaya and leafy greens", caption: "Smallholder farmers in Kenya" },
+  women: { type: "image", src: "/images/eti-women-community.webp", alt: "Women farmers from an ETI community group standing together outdoors", caption: "Women's community group" },
+  gathering: { type: "image", src: "/images/impact-community-gathering.jpeg", alt: "Community members gathered outdoors beneath trees", caption: "Community gathering" },
+  session: { type: "image", src: "/images/eti-community-session.webp", alt: "An ETI facilitator leading an outdoor training session beside the ETI banner", caption: "Outdoor community training" },
+  fellowship: { type: "image", src: "/images/fellowship-session.webp", alt: "Participants seated around a boardroom table during a fellowship session", caption: "Just Food Systems Fellowship session" },
+  health: { type: "image", src: "/images/health-and-nutrition-session.webp", alt: "A health and nutrition presentation in a meeting room", caption: "Health and nutrition session" },
+  ava: { type: "image", src: "/images/ava-summit-ghana-2026.webp", alt: "A speaker at the podium on stage at AVA Summit Ghana", caption: "AVA Summit Ghana 2026" },
+  partners: { type: "image", src: "/images/partner-meeting.webp", alt: "ETI team members meeting with partners around a table", caption: "Partner meeting" },
+  about: { type: "image", src: "/images/about.webp", alt: "ETI community members standing together beside the organization's banner", caption: "ETI community members" },
+} satisfies Record<string, ProgramMedia>
+
+const programs: Program[] = [
+  { id: "program-alternative-proteins", icon: "leaf", title: "Alternative Proteins", summary: "Plant-based, drought-tolerant crops improve nutrition, reduce reliance on animal products, and support animal welfare.", desc: "We champion plant-based protein sources and drought-tolerant, nutrient-rich crops as sustainable alternatives to meat and dairy. These choices can reduce environmental pressure while advancing more compassionate food systems and improving nutrition.", media: [photos.hero, photos.gathering, photos.women] },
+  { id: "program-educational-initiatives", icon: "book", title: "Educational Initiatives", summary: "Workshops and training build skills in agroecology, nutrition, entrepreneurship, and ethical food systems.", desc: "Knowledge is the foundation of change. We run community workshops, school programs, and institutional trainings to build skills in agroecology, nutrition, entrepreneurship, and ethical food systems. Empowering people to grow, process, and market sustainable foods.", media: [photos.session, photos.fellowship, photos.health] },
+  { id: "program-research", icon: "flask", title: "Research", summary: "Participatory research develops evidence on agroecology, plant-based food, and climate adaptation.", desc: "Our participatory research explores innovative solutions in agroecology, plant-based food systems, and climate adaptation. We generate data to inform local strategies, shape national policies, and promote evidence-based approaches to ethical transformation.", media: [photos.fellowship, photos.session, photos.partners] },
+  { id: "program-policy-advocacy", icon: "megaphone", title: "Policy Advocacy", summary: "We advance plant-based strategies and food justice in public policy.", desc: "We work with local governments, civil society, and policy institutions to mainstream plant-based strategies and food justice into development plans, ensuring that sustainable solutions influence decisions from the ground up.", media: [photos.ava, photos.partners, photos.fellowship] },
+  { id: "program-community-development", icon: "users", title: "Community Development", summary: "Women- and youth-led cooperatives strengthen livelihoods, resilience, and shared ownership.", desc: "ETI fosters women and youth-led cooperatives and social enterprises, enabling collective ownership of food systems. These community networks drive economic empowerment, strengthen resilience, and create sustainable income streams.", media: [photos.women, photos.about, photos.gathering] },
+  { id: "program-public-health", icon: "heart", title: "Public Health", summary: "Plant-based nutrition and dietary awareness support healthier, more accessible food for all.", desc: "We promote plant-based nutrition and dietary awareness campaigns to improve community health, prevent non-communicable diseases, and make nutritious food accessible and affordable for all.", media: [photos.health, photos.gathering, photos.session] },
+  { id: "program-environmental-sustainability", icon: "globe", title: "Environmental Sustainability", summary: "Agroecology, reforestation, and soil restoration help people and ecosystems flourish.", desc: "Through agroecological farming, reforestation, and soil restoration, we work to reverse land degradation, restore biodiversity, and enhance climate resilience. Creating a future where people and planet flourish together.", media: [photos.hero, photos.about, photos.women] },
 ]
 
 const whyUs = [
@@ -487,45 +501,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="relative min-h-[360px] overflow-hidden rounded-xl bg-[#edf5ed] sm:min-h-[480px] lg:min-h-[700px]">
-              <Image
-                src="/images/eti-community-session.webp"
-                alt="An ETI participant writing notes beside the organization's banner during an outdoor session"
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {programs.map(({ id, icon: Icon, title, summary, desc }) => (
-                <details id={id} key={id} className="group scroll-mt-24 rounded-lg bg-[#f3f4ef] transition-colors hover:bg-[#edf5ed] open:bg-[#edf5ed]">
-                  <summary className="cursor-pointer list-none rounded-lg p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F8A4C] [&::-webkit-details-marker]:hidden sm:p-6">
-                    <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#4F8A4C] text-white">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="block font-[family-name:var(--font-heading)] text-lg font-semibold leading-snug text-[#191919]">
-                      {title}
-                    </span>
-                    <span className="mt-2 block text-sm leading-relaxed text-[#696969]">
-                      {summary}
-                    </span>
-                    <span className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#4F8A4C]">
-                      <span className="group-open:hidden">Explore this area</span>
-                      <span className="hidden group-open:inline">Show less</span>
-                      <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                    <p className="pt-4 text-sm leading-relaxed text-[#696969]">
-                      {desc}
-                    </p>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
+          <ProgramExplorer programs={programs} />
         </div>
       </section>
 
@@ -578,43 +554,6 @@ export default function HomePage() {
                 Community gathering
               </figcaption>
             </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════ VIDEO ══════════ */}
-      <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-6 sm:py-24 md:px-[7vw] md:py-28">
-        <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-[#4F8A4C]/5 blur-3xl" />
-
-        <div className="relative mx-auto flex max-w-5xl flex-col gap-10 sm:gap-12">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#4F8A4C]">
-              Our Story
-            </span>
-            <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold leading-[1.1] text-[#191919] sm:text-5xl">
-              See the Change<br />
-              <span className="text-[#191919]">We&apos;re Creating</span>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#696969]">
-              Watch how ETI is transforming communities, restoring ecosystems, and building a more just food system.
-            </p>
-          </div>
-
-          <div className="aspect-video overflow-hidden rounded-3xl bg-[#191919] shadow-2xl">
-            <video
-              aria-label="Ethical Transformation Impact story video"
-              controls
-              playsInline
-              preload="metadata"
-              poster="/images/impact-community-gathering.jpeg"
-              className="h-full w-full object-contain"
-            >
-              <source
-                src="https://fw56lx26ee.ufs.sh/f/FgUaCLdO2IEYLt6tDm8Rbd91AvhCpMxZeJ0qOnzsmtaW25uU"
-                type="video/mp4"
-              />
-              Your browser does not support embedded video.
-            </video>
           </div>
         </div>
       </section>

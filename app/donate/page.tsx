@@ -2,18 +2,23 @@ import Image from "next/image"
 import donateHeroImage from "../../public/images/eti-women-community.webp"
 import { CopyTextButton } from "@/components/copy-text-button"
 import { Button } from "@/components/ui/button"
-import { Shield, Heart, CreditCard, ArrowRight, CheckCircle2, Wallet, Smartphone } from "lucide-react"
+import { Shield, Heart, CreditCard, ArrowUpRight, CheckCircle2, Wallet, Smartphone } from "lucide-react"
+
+/* PayPal checkout links, one per amount. */
+const PAYPAL_ANY_AMOUNT = "https://www.paypal.com/ncp/payment/R5BQVUP6YVXFA"
 
 const tiers = [
   {
     amount: "$100",
+    href: "https://www.paypal.com/ncp/payment/JXJ237J73YFKU",
     title: "Supporter",
     desc: "Fund community workshops and training materials for smallholder farmers.",
     impact: "Supports 5 farmers with educational resources",
     featured: false,
   },
   {
-    amount: "$350",
+    amount: "$300",
+    href: "https://www.paypal.com/ncp/payment/DD3PWBCMEPH22",
     title: "Advocate",
     desc: "Contribute to sustainable farming equipment, seeds, and field tools.",
     impact: "Equips 20 farmers with essential tools",
@@ -21,12 +26,22 @@ const tiers = [
   },
   {
     amount: "$1000",
+    href: "https://www.paypal.com/ncp/payment/46RJ55Z264RYE",
     title: "Champion",
     desc: "Enable large-scale community development and agroecology programs.",
     impact: "Transforms an entire village farming system",
     featured: false,
   },
 ]
+
+const otherAmounts = [
+  { amount: "$10", href: "https://www.paypal.com/ncp/payment/LJU8JZJWJ8B26" },
+  { amount: "$20", href: "https://www.paypal.com/ncp/payment/Q89JT8UC94M46" },
+  { amount: "$50", href: "https://www.paypal.com/ncp/payment/CNJ6DDMC2UWVL" },
+  { amount: "$500", href: "https://www.paypal.com/ncp/payment/2R89XES8KZLG6" },
+]
+
+const external = { target: "_blank", rel: "noopener noreferrer" } as const
 
 const trustBadges = [
   { icon: Shield,     label: "SSL Encrypted",   sub: "Secure transactions" },
@@ -115,43 +130,67 @@ export default function DonatePage() {
                   <span>{tier.impact}</span>
                 </div>
                 <Button
-                  className={`w-full rounded-full h-11 font-semibold mt-auto ${
+                  asChild
+                  className={`w-full rounded-full h-11 font-semibold mt-auto gap-1.5 ${
                     tier.featured
                       ? "bg-white text-[#4F8A4C] hover:bg-white/90"
                       : "bg-[#4F8A4C] text-white hover:bg-[#3a6b38]"
                   }`}
-                  
                 >
-                  <a href="#donate">Donate {tier.amount}</a>
+                  <a href={tier.href} {...external} aria-label={`Donate ${tier.amount} with PayPal (opens in a new tab)`}>
+                    Donate {tier.amount} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
                 </Button>
               </div>
             ))}
+          </div>
+
+          <div className="flex flex-col items-center gap-4">
+            <p className="text-sm font-medium text-[#696969]">Or choose another amount</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {otherAmounts.map(({ amount, href }) => (
+                <a
+                  key={amount}
+                  href={href}
+                  {...external}
+                  aria-label={`Donate ${amount} with PayPal (opens in a new tab)`}
+                  className="min-w-20 rounded-full border border-[#d9e4d7] bg-white px-6 py-2.5 text-center font-[family-name:var(--font-heading)] text-base font-semibold text-[#191919] transition-colors hover:border-[#4F8A4C] hover:bg-[#edf5ed] hover:text-[#4F8A4C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F8A4C]"
+                >
+                  {amount}
+                </a>
+              ))}
+              <a
+                href={PAYPAL_ANY_AMOUNT}
+                {...external}
+                aria-label="Donate any amount with PayPal (opens in a new tab)"
+                className="rounded-full border border-[#4F8A4C] bg-[#edf5ed] px-6 py-2.5 font-[family-name:var(--font-heading)] text-base font-semibold text-[#4F8A4C] transition-colors hover:bg-[#4F8A4C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F8A4C]"
+              >
+                Any amount
+              </a>
+            </div>
+            <p className="flex items-center gap-1.5 text-xs text-[#696969]">
+              <Shield className="h-3.5 w-3.5 text-[#4F8A4C]" aria-hidden="true" />
+              Secure checkout with PayPal. Opens in a new tab. Pay with a PayPal account or card.
+            </p>
           </div>
         </div>
       </section>
 
       {/* ── CUSTOM AMOUNT ── */}
       <section className="py-16 px-6 md:px-12 bg-[#f9f9f9] border-y border-gray-100">
-        <div className="mx-auto max-w-xl text-center flex flex-col gap-6">
+        <div className="mx-auto max-w-xl text-center flex flex-col items-center gap-5">
           <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#191919]">
             Give a Custom Amount.
           </h2>
-          <p className="text-[#696969] text-sm">
-            Every Kenyan Shilling makes a difference. Enter any amount you&apos;re comfortable with.
-            **This option is coming soon**
+          <p className="text-[#696969] text-sm leading-relaxed">
+            Every contribution makes a difference. Choose any amount you&apos;re comfortable with on PayPal&apos;s secure checkout.
+            Giving in Kenyan Shillings? Use the <a href="#donate" className="font-semibold text-[#4F8A4C] underline underline-offset-2">KCB Paybill</a> below.
           </p>
-          <div className="flex rounded-full border border-gray-200 bg-white overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-[#4F8A4C]">
-            <span className="flex items-center pl-5 text-[#696969] text-sm font-medium shrink-0">KES</span>
-            <input
-              disabled
-              type="text"
-              placeholder="Enter amount"
-              className="flex-1 px-4 py-3.5 text-sm bg-transparent outline-none text-[#191919] placeholder:text-gray-300"
-            />
-            <Button className="rounded-full m-1 bg-[#4F8A4C] hover:bg-[#3a6b38] text-white px-6 font-semibold h-auto gap-1.5" disabled>
-              Donate <ArrowRight className="w-4 h-4" />
-            </Button>
-          </div>
+          <Button asChild className="rounded-full h-12 bg-[#4F8A4C] hover:bg-[#3a6b38] text-white px-8 font-semibold gap-1.5">
+            <a href={PAYPAL_ANY_AMOUNT} {...external} aria-label="Donate any amount with PayPal (opens in a new tab)">
+              Donate any amount <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
       </section>
 
@@ -243,24 +282,19 @@ export default function DonatePage() {
                   <span className="font-bold text-[#009cde] text-2xl">Pal</span>
                 </div>
                 <p className="text-[#696969] text-sm text-center leading-relaxed max-w-xs">
-                  Copy the recipient email, then open PayPal to send your donation. PayPal may ask you to sign in or choose a payment method.
+                  Give any amount through PayPal&apos;s secure checkout. You can pay with a PayPal account or a debit or credit card.
                 </p>
                 <div className="flex flex-col items-center gap-3 w-full max-w-xs">
-                  <p className="text-[#696969] text-xs">PayPal email</p>
+                  <Button asChild className="w-full rounded-full h-11 bg-[#009cde] hover:bg-[#007ab8] text-white font-bold gap-2">
+                    <a href={PAYPAL_ANY_AMOUNT} {...external} aria-label="Donate with PayPal (opens in a new tab)">
+                      Donate with PayPal <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </Button>
+                  <p className="text-[#696969] text-xs pt-2">Or send directly to our PayPal email</p>
                   <div className="flex items-center gap-2 bg-[#f9f9f9] border border-gray-100 rounded-xl px-4 py-2.5 w-full justify-between">
-                    <span className="text-[#191919] text-sm font-semibold">ethicaltransformationi@gmail.com</span>
+                    <span className="text-[#191919] text-sm font-semibold break-all">ethicaltransformationi@gmail.com</span>
                     <CopyTextButton text="ethicaltransformationi@gmail.com" />
                   </div>
-                  <a
-                    href="https://www.paypal.com/send"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full"
-                  >
-                    <Button className="w-full rounded-full h-11 bg-[#009cde] hover:bg-[#007ab8] text-white font-bold gap-2">
-                      Continue to PayPal
-                    </Button>
-                  </a>
                 </div>
               </div>
             </div>
